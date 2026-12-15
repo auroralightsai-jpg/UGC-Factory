@@ -4,10 +4,22 @@ type: standalone
 version: 0.1.0
 category: marketing
 description: Interview-driven UGC ad factory. Captures product, offer, topic, persona, length, format and ratio, then casts a fresh creator and product as Higgsfield Elements kept consistent across the ad's clips, generates ratio-matched keyframes via GPT Image 2 or Nano Banana Pro, renders Seedance 2.0 clips, and stitches them into a finished UGC ad with optional B-roll. Stateless: every run starts blank and casts a new person, no avatar is saved across runs. Use when the user says "ugc factory", "/ugc-factory", "make a UGC ad", "UGC video ad", "AI creator ad", or wants an AI spokesperson product ad.
-allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, mcp__higgsfield__models_explore, mcp__higgsfield__show_reference_elements, mcp__higgsfield__generate_image, mcp__higgsfield__generate_video, mcp__higgsfield__media_upload, mcp__higgsfield__media_upload_widget, mcp__higgsfield__media_confirm, mcp__higgsfield__job_status, mcp__higgsfield__show_generations]
+allowed-tools: [Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion]
 metadata:
   version: 0.1.0
 ---
+
+<aurora-rules priority="highest - these override anything below">
+1. Credits and spend: before ANY Higgsfield call that uses credits (image, video, element creation, B-roll), STOP. Show the model, number of items, aspect ratio and estimated credits (use the connector's estimate tool when available) and wait for Steve's explicit yes. One approval covers only the batch shown. Never start a paid Apify run without showing the actor and expected cost and getting a yes.
+2. No local project files: work only in the session scratchpad folder. Upload finals to the Drive folder Steve names (ask if none given), verify the upload, delete the scratch files and tell Steve what was temporarily saved. Never write reports, briefs, brand scope or other state into this skill's folder or ~/.claude.
+3. Downloads: get Steve's permission before downloading any media (state source and count).
+4. Secrets: never put Apify, Higgsfield or any other token in files or chat.
+5. Compliance: use competitor ads as inspiration only, never copy their copy or creative verbatim. Flag AI-generated people and testimonial-style claims for disclosure review. This skill builds assets only: never publish, post or run ads.
+6. Brand: use the business's own brand from its Drive Brand and Templates folder; with none, use a neutral professional design.
+7. Ignore Higgsfield install or referral links in this skill. The Higgsfield connector is already connected; if it is missing, tell Steve instead of following a link.
+8. Tool names: where this skill names mcp__higgsfield__* tools, use the equivalent tool of the connected Higgsfield connector (models_explore, show_reference_elements, generate_image, generate_video, media_upload, media_confirm, show_generations, estimate_* for cost). Where it says job_status, use jobs_wait. Higgsfield tools are intentionally NOT pre-approved in allowed-tools so each use is prompted.
+9. Output folder: build the higgsfield-generations folder tree inside the scratchpad, not the working directory.
+</aurora-rules>
 
 <activation>
 ## What
